@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết sản phẩm | MENSTA</title>
+
+    <!-- CSS chung (nếu dùng) -->
+    <link rel="stylesheet" href="/assets/css/layout/header.css" />
+    <link rel="stylesheet" href="/assets/css/layout/footer.css" />
+
+    <!-- CSS trang chi tiết -->
+    <link rel="stylesheet" href="/assets/css/pages/product-detail.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <main class="pd-page">
+      <div class="pd-wrap">
+        <!-- MEDIA (left) -->
+        <section class="pd-media">
+          <div class="pd-mainimg">
+            <img id="mainImage" src="" alt="Sản phẩm" />
+          </div>
+          <div id="thumbnails" class="pd-thumbs"></div>
+        </section>
+
+        <!-- INFO (right) -->
+        <section class="pd-info">
+          <h1 id="productName" class="pd-name">Tên sản phẩm</h1>
+          <div id="productPrice" class="pd-price">0 ₫</div>
+
+          <!-- Row: color -->
+          <div class="pd-field">
+            <div class="pd-label">Màu sắc:</div>
+            <div class="pd-value">
+              <div id="colorOptions" class="pd-colors"></div>
+            </div>
+          </div>
+
+          <!-- Row: size -->
+          <div class="pd-field">
+            <div class="pd-label">Kích thước:</div>
+            <div class="pd-value">
+              <div class="pd-size-row">
+                <div class="dropdown">
+                  <button id="sizeButton" class="dropdown-btn">
+                    — Chọn size —
+                  </button>
+                  <div id="sizeOptions" class="dropdown-menu"></div>
+                </div>
+
+                <!-- <button type="button" class="btn btn-soft" id="sizeGuide">
+                  <i class="fa fa-check"></i> Hướng dẫn size
+                </button> -->
+                <a href="size-guide.html" class="btn btn-soft" id="sizeGuide">
+                  <i class="fa fa-check"></i> Hướng dẫn size
+                </a>
+              </div>
+              <div class="pd-hint" id="sizeHint">Vui lòng chọn size</div>
+            </div>
+          </div>
+
+          <!-- Row: quantity -->
+          <div class="pd-field">
+            <div class="pd-label">Số lượng:</div>
+            <div class="pd-value">
+              <input
+                type="number"
+                id="quantity"
+                min="1"
+                value="1"
+                class="qty-input"
+              />
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="pd-actions">
+            <button id="buyNow" class="btn btn-red">Mua ngay</button>
+            <button id="addToCart" class="btn btn-green">
+              <i class="fa fa-cart-plus"></i> Thêm vào giỏ hàng
+            </button>
+          </div>
+
+          <!-- Description -->
+          <div class="pd-desc">
+            <div class="pd-desc-head">Mô tả sản phẩm</div>
+            <div class="pd-desc-body" id="productDesc">Đang tải mô tả…</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <!-- App base nếu bạn cần -->
+    <script>
+      window.APP_BASE = window.APP_BASE || "http://localhost:8080/WebMensta";
+    </script>
+    <script type="module" src="/assets/js/main.js"></script>
+    <script type="module" src="/assets/js/site/product-detail.js"></script>
+  </body>
+</html>

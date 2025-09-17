@@ -1,0 +1,65 @@
+<!-- /public/products.html -->
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MENSTA – Sản phẩm</title>
+
+    <!-- CSS layout dùng chung -->
+    <link rel="stylesheet" href="/assets/css/layout/header.css" />
+    <link rel="stylesheet" href="/assets/css/layout/footer.css" />
+
+    <!-- Grid + card + toolbar (dùng chung cho home & products) -->
+    <link rel="stylesheet" href="/assets/css/home-products.css" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <!-- Header/Footer được include bằng main.js -->
+    <div id="header"></div>
+
+    <main class="page products-page">
+      <div class="container products-container">
+        <!-- tiêu đề sẽ được JS cập nhật dựa trên ?cat= & ?type= -->
+        <h1 id="pageTitle" class="products-title">Sản phẩm</h1>
+
+        <!-- lưới danh sách -->
+        <div id="productGrid" class="product-grid"></div>
+
+        <!-- phân trang (tùy mở rộng sau) -->
+        <div id="pager" class="pager"></div>
+      </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+      // Fallback: luôn thu nhỏ header khi scroll > 24px
+      (function () {
+        const hdr = document.querySelector(".header, #siteHeader, header");
+        if (!hdr) return;
+        const toggle = () =>
+          hdr.classList.toggle("compact", window.scrollY > 24);
+        window.addEventListener("scroll", toggle, { passive: true });
+        toggle();
+      })();
+    </script>
+
+    <script>
+      // base URL backend
+      window.APP_BASE = "http://localhost:8080/WebMensta";
+    </script>
+    <!-- include header/banner/footer -->
+    <script type="module" src="/assets/js/main.js"></script>
+    <!-- logic trang liệt kê -->
+    <script type="module" src="/assets/js/site/products-search.js"></script>
+    <script type="module" src="/assets/js/site/products-page.js"></script>
+  </body>
+</html>

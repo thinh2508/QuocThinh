@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hồ sơ tài khoản</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/layout/header.css" />
+    <link rel="stylesheet" href="/assets/css/layout/footer.css" />
+    <link rel="stylesheet" href="/assets/css/pages/profile.css" />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <main id="profile-root">
+      <h1 class="pf-title">Hồ sơ tài khoản</h1>
+      <p class="pf-sub">
+        Quản lý thông tin cá nhân, đơn hàng, voucher & hạng thành viên.
+      </p>
+
+      <!-- Tabs -->
+      <div class="pf-tabs" role="tablist" aria-label="Chọn nội dung">
+        <button
+          class="pf-tab active"
+          data-view="profile"
+          role="tab"
+          aria-selected="true"
+        >
+          <i class="fa-regular fa-id-card"></i> Hồ sơ cá nhân
+        </button>
+        <button
+          class="pf-tab"
+          data-view="orders"
+          role="tab"
+          aria-selected="false"
+        >
+          <i class="fa-solid fa-boxes-packing"></i> Đơn hàng của tôi
+        </button>
+        <button
+          class="pf-tab"
+          data-view="vouchers"
+          role="tab"
+          aria-selected="false"
+        >
+          <i class="fa-solid fa-ticket"></i> Voucher của tôi
+        </button>
+        <button class="pf-tab" data-view="vip" role="tab" aria-selected="false">
+          <i class="fa-solid fa-crown"></i> Thành viên VIP
+        </button>
+      </div>
+
+      <!-- View: Hồ sơ cá nhân -->
+      <section class="pf-view" data-view="profile">
+        <div class="card">
+          <div class="card-header">
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+            <div class="acc-meta">
+              <div class="acc-username" id="accUsername">—</div>
+              <div class="acc-email" id="accEmail">—</div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">Thông tin khách hàng</h3>
+
+            <form id="formProfile" class="form-grid">
+              <div class="form-item">
+                <label>Tài khoản</label>
+                <input name="username" id="pfUsername" disabled />
+              </div>
+              <div class="form-item">
+                <label>Email</label>
+                <input type="email" name="email" id="pfEmail" required />
+              </div>
+              <div class="form-item">
+                <label>Họ tên</label>
+                <input name="fullName" id="pfFullName" required />
+              </div>
+              <div class="form-item">
+                <label>Giới tính</label>
+                <select name="gender" id="pfGender">
+                  <option value="">—</option>
+                  <option value="Nam">Nam</option>
+                  <option value="Nữ">Nữ</option>
+                  <option value="Khác">Khác</option>
+                </select>
+              </div>
+              <div class="form-item">
+                <label>Ngày sinh</label>
+                <input type="date" name="dob" id="pfDob" />
+              </div>
+              <div class="form-item">
+                <label>Số điện thoại</label>
+                <input name="phone" id="pfPhone" />
+              </div>
+              <div class="form-item form-item-full">
+                <label>Địa chỉ</label>
+                <textarea name="address" id="pfAddress" rows="3"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn-primary" type="submit">
+                  <i class="fa-solid fa-floppy-disk"></i> Lưu thay đổi
+                </button>
+                <span class="hint" id="pfMsg"></span>
+              </div>
+            </form>
+
+            <div class="divider"></div>
+
+            <h3 class="card-title">Đổi mật khẩu</h3>
+            <form id="formPassword" class="form-grid">
+              <div class="form-item">
+                <label>Mật khẩu hiện tại</label>
+                <input type="password" id="pwdCurrent" required />
+              </div>
+              <div class="form-item">
+                <label>Mật khẩu mới</label>
+                <input type="password" id="pwdNew" required />
+              </div>
+              <div class="form-item">
+                <label>Nhập lại mật khẩu mới</label>
+                <input type="password" id="pwdNew2" required />
+              </div>
+
+              <div class="form-actions">
+                <button class="btn-outline" type="submit">
+                  <i class="fa-solid fa-key"></i> Đổi mật khẩu
+                </button>
+                <span class="hint" id="pwdMsg"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Đơn hàng -->
+      <section class="pf-view" data-view="orders" hidden>
+        <div class="card">
+          <div class="card-body">
+            <div class="orders-header">
+              <div class="orders-actions">
+                <div class="tabs" id="orderTabs">
+                  <button data-status="all" class="active">Tất cả</button>
+                  <button data-status="pending">Chờ xử lý</button>
+                  <button data-status="confirmed">Đã xác nhận</button>
+                  <button data-status="shipping">Đang giao</button>
+                  <button data-status="delivered">Đã giao</button>
+                  <button data-status="received">Đã nhận</button>
+                  <button data-status="cancelled">Đã hủy</button>
+                </div>
+                <div class="search">
+                  <input
+                    id="orderSearch"
+                    placeholder="Tìm mã đơn / sản phẩm..."
+                  />
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+              </div>
+            </div>
+
+            <div id="ordersWrap" class="orders-wrap">
+              <div class="skeleton">Đang tải đơn hàng…</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Voucher -->
+      <section class="pf-view" data-view="vouchers" hidden>
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">Voucher của tôi</h3>
+            <div id="vouchersWrap" class="vouchers-wrap">
+              <div class="skeleton">Đang tải voucher…</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: VIP -->
+      <section class="pf-view" data-view="vip" hidden>
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">Thành viên VIP</h3>
+            <div id="vipWrap" class="vip-wrap">
+              <div class="skeleton">Đang tải thông tin hạng thành viên…</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+      window.APP_BASE = "http://localhost:8080/WebMensta";
+    </script>
+    <script type="module" src="/assets/js/main.js"></script>
+    <script type="module" src="/assets/js/site/profile.js?v=4"></script>
+  </body>
+</html>

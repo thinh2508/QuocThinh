@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đăng nhập</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./assets/css/pages/login.css" />
+    <script>
+      // Khai báo rõ ràng để mọi trang dùng cùng 1 BACKEND
+      window.APP_BASE = "http://localhost:8080/WebMensta";
+    </script>
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Đăng nhập tài khoản</h2>
+
+      <div id="alert-success" class="success-alert" style="display: none"></div>
+      <div id="alert-error" class="error" style="display: none"></div>
+
+      <!-- Có sẵn action tĩnh; JS sẽ override lại cùng giá trị -->
+      <form
+        id="loginForm"
+        method="POST"
+        action="http://localhost:8080/WebMensta/login"
+        autocomplete="on"
+      >
+        <input type="hidden" name="redirect" id="redirect" value="" />
+        <input type="hidden" name="base_public" id="base_public" value="" />
+
+        <label for="username">Tên đăng nhập</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          required
+          autocomplete="username"
+        />
+
+        <label for="password">Mật khẩu</label>
+        <div class="input-wrapper">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            aria-controls="password"
+            aria-label="Hiện/Ẩn mật khẩu"
+          >
+            Hiện
+          </button>
+        </div>
+
+        <button type="submit" class="btn">Đăng nhập</button>
+        <div class="register-link">
+          <a href="./register.html">Chưa có tài khoản? Đăng ký</a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const APP_BASE = (window.APP_BASE || "http://localhost:8080/WebMensta")
+        .trim()
+        .replace(/\/$/, "");
+      const LS_KEY_USERNAME = "auth_username";
+
+      function showMsg(id, text) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text || "";
+        el.style.display = text ? "block" : "none";
+        if (id === "alert-success" && text) {
+          setTimeout(() => {
+            el.style.opacity = "0";
+            setTimeout(() => {
+              el.style.display = "none";
+              el.style.opacity = "";
+            }, 400);
+          }, 1800);
+        }
+      }
+
+      // Khởi tạo form action + hidden fields
+      (function initForm() {
+        const form = document.getElementById("loginForm");
+        if (form) form.action = APP_BASE + "/login";
+        const FRONT_BASE = location.origin; // http://localhost:5500
+        document.getElementById("base_public").value = FRONT_BASE;
+        document.getElementById("redirect").value = FRONT_BASE + "/index.html";
+      })();
+
+      // Đọc thông điệp từ query
+      (function readParams() {
+        const params = new URLSearchParams(location.search);
+        const okReg = params.get("registered") === "1";
+        const okLogin = params.get("login") === "1";
+        const err = params.get("error");
+        const u = params.get("u");
+        if (okReg)
+          showMsg("alert-success", "Đăng ký thành công! Mời bạn đăng nhập.");
+        if (okLogin) showMsg("alert-success", "Đăng nhập thành công!");
+        if (err) {
+          showMsg("alert-error", err);
+          try {
+            localStorage.removeItem(LS_KEY_USERNAME);
+          } catch {}
+        }
+        if (u) {
+          const inp = document.getElementById("username");
+          if (inp) inp.value = u;
+        }
+      })();
+
+      // Toggle mật khẩu
+      (function wireTogglePassword() {
+        const btn = document.querySelector(".toggle-password");
+        const pwd = document.getElementById("password");
+        if (!btn || !pwd) return;
+        btn.addEventListener("click", () => {
+          const showing = pwd.type === "text";
+          pwd.type = showing ? "password" : "text";
+          btn.textContent = showing ? "Hiện" : "Ẩn";
+        });
+      })();
+
+      // Lưu username tạm ở localStorage (để header cross-origin có thể hiển thị)
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("loginForm");
+        const user = document.getElementById("username");
+        if (!form || !user) return;
+        let submitting = false;
+        form.addEventListener("submit", () => {
+          if (submitting) return;
+          submitting = true;
+          const u = (user.value || "").trim();
+          if (u) {
+            try {
+              localStorage.setItem(LS_KEY_USERNAME, u);
+            } catch {}
+          }
+          const btn = form.querySelector("button[type='submit']");
+          if (btn) {
+            btn.disabled = true;
+            btn.classList.add("is-loading");
+            setTimeout(() => {
+              btn.disabled = false;
+              btn.classList.remove("is-loading");
+            }, 4000);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

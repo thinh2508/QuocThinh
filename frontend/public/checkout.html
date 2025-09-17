@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh toán | MENSTA</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/layout/header.css" />
+    <link rel="stylesheet" href="/assets/css/layout/footer.css" />
+    <link rel="stylesheet" href="/assets/css/pages/checkout.css" />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <!-- Header placeholder -->
+    <div id="header"></div>
+
+    <main class="checkout-container">
+      <h1>🧾 Thanh toán đơn hàng</h1>
+
+      <!-- Sản phẩm -->
+      <section id="checkoutProducts" class="checkout-products"></section>
+
+      <!-- Khách hàng -->
+      <section class="checkout-customer">
+        <h2>Thông tin giao hàng</h2>
+
+        <form id="checkoutForm" novalidate>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="Họ và tên"
+            autocomplete="name"
+            required
+          />
+
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Số điện thoại"
+            inputmode="tel"
+            autocomplete="tel"
+            required
+          />
+
+          <input
+            type="text"
+            id="address"
+            name="address"
+            placeholder="Địa chỉ giao hàng"
+            autocomplete="street-address"
+            required
+          />
+
+          <!-- Đổi id thành 'payment' để khớp JS -->
+          <select id="payment" name="payment" required>
+            <option value="">-- Chọn phương thức thanh toán --</option>
+            <option value="cod">Thanh toán khi nhận hàng (COD)</option>
+            <option value="bank">Chuyển khoản ngân hàng</option>
+          </select>
+
+          <textarea
+            id="note"
+            name="note"
+            placeholder="Ghi chú đơn hàng (không bắt buộc)"
+            rows="3"
+          ></textarea>
+
+          <button type="submit" class="btn-confirm">Xác nhận đặt hàng</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer placeholder -->
+    <div id="footer"></div>
+
+    <!-- Nếu bạn đặt APP_BASE ở main.js thì có thể bỏ đoạn dưới -->
+    <!-- <script>window.APP_BASE = "http://localhost:8080/WebMensta";</script> -->
+
+    <!-- JS chung (header/footer) -->
+    <script type="module" src="/assets/js/main.js"></script>
+
+    <!-- JS trang checkout: Đảm bảo file này chứa bản JS mình đã gửi -->
+    <script type="module" src="/assets/js/site/checkout.js"></script>
+  </body>
+</html>

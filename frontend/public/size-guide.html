@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hướng dẫn chọn size | MENSTA</title>
+    <style>
+      :root {
+        /* màu & nền */
+        --bg: #f5f7fb;
+        --panel: #ffffff;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e7eaf1;
+        --soft: #f9fafb;
+
+        /* nhấn mạnh */
+        --brand: #0ea5e9;
+        --brand-weak: #e8f6fe;
+        --ok: #16a34a;
+        --ok-weak: #eaf7ef;
+        --warn: #e11d48;
+
+        /* radius & shadow */
+        --r-lg: 16px;
+        --r-md: 12px;
+        --r-sm: 10px;
+        --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+        color: var(--ink);
+        background: radial-gradient(
+            1200px 600px at 10% -20%,
+            #eef6ff 0,
+            transparent 60%
+          ),
+          radial-gradient(800px 400px at 110% 10%, #f1fff7 0, transparent 55%),
+          var(--bg);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .wrap {
+        max-width: 1060px;
+        margin: 28px auto;
+        padding: 0 18px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      /* header */
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        justify-content: space-between;
+        padding: 18px 22px;
+        background: linear-gradient(180deg, #fff, #fbfdff);
+        border-bottom: 1px solid var(--line);
+      }
+      .title {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0.2px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+      .btn {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        padding: 8px 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.06s ease, background 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .btn:hover {
+        background: #f8fafc;
+        border-color: #dfe5ef;
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn-primary {
+        border-color: #cdeefd;
+        background: var(--brand-weak);
+        color: #0b6fab;
+      }
+
+      /* tabs (segmented) */
+      .tabs-wrap {
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+        background: #fbfcff;
+      }
+      .seg {
+        display: inline-flex;
+        gap: 6px;
+        padding: 6px;
+        background: #f3f6fb;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+      }
+      .seg input {
+        display: none;
+      }
+      .seg label {
+        min-width: 84px;
+        text-align: center;
+        padding: 8px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 700;
+        color: #334155;
+        font-size: 14px;
+        transition: all 0.2s ease;
+        user-select: none;
+      }
+      .seg label:hover {
+        background: #eef2f7;
+      }
+      #tab-ao:checked ~ .tabs .for-ao,
+      #tab-quan:checked ~ .tabs .for-quan {
+        background: #fff;
+        border: 1px solid #cdeefd;
+        color: #0b6fab;
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* panels */
+      .panel {
+        display: none;
+        padding: 18px;
+      }
+      #tab-ao:checked ~ .panels .p-ao {
+        display: block;
+      }
+      #tab-quan:checked ~ .panels .p-quan {
+        display: block;
+      }
+
+      /* grid */
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 960px) {
+        .grid {
+          grid-template-columns: 1.25fr 0.85fr;
+        }
+      }
+
+      /* box */
+      .box {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .box-h {
+        padding: 12px 14px;
+        font-weight: 800;
+        color: #075985;
+        background: linear-gradient(180deg, #eef7ff, #e8f4ff);
+        border-bottom: 1px solid var(--line);
+      }
+      .box-c {
+        padding: 14px;
+      }
+
+      /* table */
+      .table-wrap {
+        overflow: auto;
+        border-radius: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #f8fbff;
+        border-bottom: 1px solid var(--line);
+        font-weight: 800;
+        color: #0b3b6e;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+        text-align: center;
+        font-size: 14px;
+      }
+      tbody tr:nth-child(odd) {
+        background: #fafbff;
+      }
+      tbody tr:hover {
+        background: #f3f7ff;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        border: 1px solid #e5e9f1;
+        font-weight: 800;
+      }
+      .chip b {
+        letter-spacing: 0.3px;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 8px;
+      }
+
+      /* steps */
+      .steps {
+        display: grid;
+        gap: 12px;
+      }
+      @media (min-width: 760px) {
+        .steps {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .step {
+        border: 1px dashed #dfe8ef;
+        border-radius: 12px;
+        background: #fcfffe;
+        padding: 12px;
+      }
+      .step h4 {
+        margin: 6px 0 6px;
+        font-size: 15px;
+        color: #065f46;
+      }
+      .illus {
+        height: 120px;
+        border-radius: 10px;
+        border: 1px solid #e3efe6;
+        margin-bottom: 8px;
+        background: radial-gradient(
+            80px 80px at 46% 30%,
+            #e9f6ee 0,
+            transparent 60%
+          ),
+          linear-gradient(180deg, #fff, #f6fbf8);
+        position: relative;
+      }
+      .illus::after {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border-radius: 8px;
+        border: 2px dashed #a5d9b6;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 6px 0;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: #eef2ff;
+        color: #3730a3;
+        font-size: 12px;
+      }
+      .tag {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: #f1f5f9;
+        font-size: 12px;
+      }
+      .note {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .ok {
+        color: var(--ok);
+        font-weight: 700;
+      }
+      .warn {
+        color: var(--warn);
+        font-weight: 700;
+      }
+
+      /* footer tips */
+      .tips {
+        margin-top: 14px;
+        padding: 12px;
+        border: 1px dashed #dfe8ef;
+        border-radius: 12px;
+        background: #fbfeff;
+        color: #0b4b72;
+      }
+
+      /* small helpers */
+      .sr {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <!-- Header -->
+        <div class="head">
+          <div class="title">
+            <h1>Hướng dẫn chọn size</h1>
+            <div class="sub">
+              Bảng số đo chuẩn &amp; mẹo đo nhanh để chọn vừa đẹp.
+            </div>
+          </div>
+          <div class="actions">
+            <button
+              class="btn btn-primary"
+              onclick="goBack()"
+              aria-label="Đóng và quay lại"
+            >
+              ← Quay lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <input id="tab-ao" name="tab" type="radio" checked />
+        <input id="tab-quan" name="tab" type="radio" />
+        <div class="tabs-wrap tabs">
+          <div class="seg">
+            <label class="for-ao" for="tab-ao">Áo</label>
+            <label class="for-quan" for="tab-quan">Quần</label>
+          </div>
+        </div>
+
+        <!-- Panels -->
+        <div class="panels">
+          <!-- ÁO -->
+          <section class="panel p-ao" id="ao">
+            <div class="grid">
+              <div class="box">
+                <div class="box-h">Bảng size Áo (đơn vị: cm)</div>
+                <div class="box-c">
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Size</th>
+                          <th>Vòng ngực</th>
+                          <th>Rộng vai</th>
+                          <th>Dài áo</th>
+                          <th>Gợi ý cân nặng</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>S</b></span>
+                          </td>
+                          <td>88–92</td>
+                          <td>41–42</td>
+                          <td>65–67</td>
+                          <td>48–57kg</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>M</b></span>
+                          </td>
+                          <td>92–96</td>
+                          <td>42–44</td>
+                          <td>67–69</td>
+                          <td>58–66kg</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>L</b></span>
+                          </td>
+                          <td>96–100</td>
+                          <td>44–46</td>
+                          <td>69–71</td>
+                          <td>67–74kg</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>XL</b></span>
+                          </td>
+                          <td>100–106</td>
+                          <td>46–48</td>
+                          <td>71–73</td>
+                          <td>75–83kg</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>2XL</b></span>
+                          </td>
+                          <td>106–112</td>
+                          <td>48–50</td>
+                          <td>73–75</td>
+                          <td>84–92kg</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="hint">
+                    Form tiêu chuẩn. Thích
+                    <span class="ok">rộng/thoải mái</span> có thể tăng 1 size.
+                  </div>
+                </div>
+              </div>
+
+              <div class="box">
+                <div class="box-h">
+                  Gợi ý nhanh theo chiều cao &amp; cân nặng
+                </div>
+                <div class="box-c">
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Chiều cao</th>
+                          <th>&le;57kg</th>
+                          <th>58–66kg</th>
+                          <th>67–74kg</th>
+                          <th>75–83kg</th>
+                          <th>&gt;83kg</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>1m55–1m65</td>
+                          <td>S</td>
+                          <td>M</td>
+                          <td>L</td>
+                          <td>XL</td>
+                          <td>2XL</td>
+                        </tr>
+                        <tr>
+                          <td>1m66–1m72</td>
+                          <td>M</td>
+                          <td>M/L</td>
+                          <td>L</td>
+                          <td>XL</td>
+                          <td>2XL</td>
+                        </tr>
+                        <tr>
+                          <td>&ge;1m73</td>
+                          <td>M</td>
+                          <td>L</td>
+                          <td>L/XL</td>
+                          <td>XL</td>
+                          <td>2XL</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="hint">
+                    Ưu tiên <b>vòng ngực</b> và thói quen mặc.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="box" style="margin-top: 14px">
+              <div class="box-h">Cách đo Áo (tự đo tại nhà)</div>
+              <div class="box-c">
+                <div class="steps">
+                  <div class="step">
+                    <div class="illus"></div>
+                    <h4>1) Vòng ngực</h4>
+                    <div class="legend">
+                      <span class="pill">Tape</span
+                      ><span class="tag">Ngang điểm nở nhất</span>
+                    </div>
+                    <p class="note">
+                      Đo vòng qua lưng &amp; ngực, để thước ôm vừa vặn (không
+                      siết). Giá trị này <b>quyết định size</b>.
+                    </p>
+                  </div>
+                  <div class="step">
+                    <div class="illus"></div>
+                    <h4>2) Rộng vai</h4>
+                    <div class="legend">
+                      <span class="pill">Vai trái → phải</span>
+                    </div>
+                    <p class="note">
+                      Đo thẳng từ xương vai trái đến xương vai phải. Vai lớn →
+                      ưu tiên rộng vai trước.
+                    </p>
+                  </div>
+                  <div class="step">
+                    <div class="illus"></div>
+                    <h4>3) Dài áo</h4>
+                    <div class="legend">
+                      <span class="pill">Đỉnh vai → gấu áo</span>
+                    </div>
+                    <p class="note">
+                      Tùy phong cách có thể chọn dài hơn một chút.
+                    </p>
+                  </div>
+                </div>
+                <div class="tips">
+                  <span class="warn">Lưu ý:</span> Sai số may đo ±1–2 cm là bình
+                  thường do co giãn &amp; cách đo khác nhau.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- QUẦN -->
+          <section class="panel p-quan" id="quan">
+            <div class="grid">
+              <div class="box">
+                <div class="box-h">Bảng size Quần (đơn vị: cm)</div>
+                <div class="box-c">
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Size</th>
+                          <th>Eo (quy đổi)</th>
+                          <th>Vòng eo</th>
+                          <th>Vòng mông</th>
+                          <th>Ống đùi</th>
+                          <th>Dài quần</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>28</b></span>
+                          </td>
+                          <td>~70–72</td>
+                          <td>70–73</td>
+                          <td>88–92</td>
+                          <td>50–54</td>
+                          <td>98–100</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>29</b></span>
+                          </td>
+                          <td>~73–75</td>
+                          <td>73–76</td>
+                          <td>92–96</td>
+                          <td>52–56</td>
+                          <td>99–101</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>30</b></span>
+                          </td>
+                          <td>~76–78</td>
+                          <td>76–79</td>
+                          <td>96–100</td>
+                          <td>54–58</td>
+                          <td>100–102</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>31</b></span>
+                          </td>
+                          <td>~79–81</td>
+                          <td>79–82</td>
+                          <td>100–104</td>
+                          <td>56–60</td>
+                          <td>101–103</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>32</b></span>
+                          </td>
+                          <td>~82–84</td>
+                          <td>82–85</td>
+                          <td>104–108</td>
+                          <td>58–62</td>
+                          <td>102–104</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>33</b></span>
+                          </td>
+                          <td>~84–86</td>
+                          <td>85–88</td>
+                          <td>108–112</td>
+                          <td>60–64</td>
+                          <td>103–105</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="chip"><b>34</b></span>
+                          </td>
+                          <td>~86–89</td>
+                          <td>88–91</td>
+                          <td>112–116</td>
+                          <td>62–66</td>
+                          <td>104–106</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="hint">Jeans có độ co giãn nhẹ (±1–2 cm).</div>
+                </div>
+              </div>
+
+              <div class="box">
+                <div class="box-h">
+                  Gợi ý nhanh theo chiều cao &amp; cân nặng
+                </div>
+                <div class="box-c">
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Chiều cao</th>
+                          <th>&le;57kg</th>
+                          <th>58–66kg</th>
+                          <th>67–74kg</th>
+                          <th>75–83kg</th>
+                          <th>&gt;83kg</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>1m55–1m65</td>
+                          <td>28</td>
+                          <td>29</td>
+                          <td>30</td>
+                          <td>31–32</td>
+                          <td>33–34</td>
+                        </tr>
+                        <tr>
+                          <td>1m66–1m72</td>
+                          <td>29</td>
+                          <td>30</td>
+                          <td>31</td>
+                          <td>32</td>
+                          <td>33–34</td>
+                        </tr>
+                        <tr>
+                          <td>&ge;1m73</td>
+                          <td>30</td>
+                          <td>31</td>
+                          <td>32</td>
+                          <td>33</td>
+                          <td>34</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="hint">
+                    Ưu tiên <b>vòng eo</b>. Thích ống suông/rộng có thể tăng 1
+                    size.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="box" style="margin-top: 14px">
+              <div class="box-h">Cách đo Quần (tự đo tại nhà)</div>
+              <div class="box-c">
+                <div class="steps">
+                  <div class="step">
+                    <div class="illus"></div>
+                    <h4>1) Vòng eo</h4>
+                    <div class="legend">
+                      <span class="pill">Tape</span
+                      ><span class="tag">Ngay vị trí cạp mặc hằng ngày</span>
+                    </div>
+                    <p class="note">
+                      Giữ thước ôm người nhưng không siết. Con số này quyết định
+                      size 28/29/30…
+                    </p>
+                  </div>
+                  <div class="step">
+                    <div class="illus"></div>
+                    <h4>2) Vòng mông</h4>
+                    <div class="legend">
+                      <span class="pill">Qua điểm nở nhất</span>
+                    </div>
+                    <p class="note">
+                      Giữ thước thẳng theo mặt đất để số đo chính xác.
+                    </p>
+                  </div>
+                  <div class="step">
+                    <div class="illus"></div>
+                    <h4>3) Dài quần</h4>
+                    <div class="legend">
+                      <span class="pill">Từ cạp → gấu</span>
+                    </div>
+                    <p class="note">
+                      Đo cạnh ngoài. Tùy phong cách có thể chọn dài/short hơn.
+                    </p>
+                  </div>
+                </div>
+                <div class="tips">
+                  <span class="warn">Lưu ý:</span> Form slim/regular/relaxed có
+                  khác nhau; hãy xem mô tả sản phẩm.
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Quay lại an toàn (kể cả khi mở trực tiếp)
+      function goBack() {
+        if (history.length > 1) history.back();
+        else location.href = "/";
+      }
+      // Esc để quay lại
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape") goBack();
+      });
+
+      // Deep link tab qua hash (#ao | #quan)
+      function applyHash() {
+        const h = (location.hash || "").replace("#", "").toLowerCase();
+        if (h === "quan") document.getElementById("tab-quan").checked = true;
+        else if (h === "ao") document.getElementById("tab-ao").checked = true;
+      }
+      applyHash();
+      addEventListener("hashchange", applyHash);
+
+      // Đổi hash khi chuyển tab (để copy link)
+      document.querySelector(".for-ao")?.addEventListener("click", () => {
+        history.replaceState(null, "", "#ao");
+      });
+      document.querySelector(".for-quan")?.addEventListener("click", () => {
+        history.replaceState(null, "", "#quan");
+      });
+    </script>
+  </body>
+</html>

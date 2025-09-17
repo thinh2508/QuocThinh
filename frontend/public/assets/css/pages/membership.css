@@ -1,0 +1,207 @@
+body {
+  background: linear-gradient(120deg, #f3f3f8 70%, #f7f7fa 100%);
+  min-height: 100vh;
+  color: #232323;
+  font-family: "Segoe UI", "Roboto", Arial, Helvetica, sans-serif;
+}
+.member-main-form {
+  max-width: 1250px;
+  margin: 25px auto 0 auto;
+  background: #fff;
+  border-radius: 36px;
+  box-shadow: 0 12px 64px 6px #1a2a4020, 0 2.5px 18px #4c4c6e16;
+  border: 1.9px solid #ededed;
+  padding: 30px 24px 30px 24px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.7s;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.title-main {
+  font-size: 2.15rem;
+  font-weight: 800;
+  margin-bottom: 28px;
+  color: #1e1f23;
+  letter-spacing: 0.7px;
+  text-shadow: 0 2px 16px #a6b3c6aa;
+}
+.form-desc {
+  font-size: 1.13rem;
+  color: #636478;
+  margin-bottom: 36px;
+  font-weight: 500;
+}
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+  margin-bottom: 38px;
+}
+.member-badge-card {
+  background: #f8fafd;
+  border-radius: 19px;
+  padding: 28px 12px 21px 12px;
+  box-shadow: 0 2px 12px #23232312;
+  text-align: center;
+  border: 1.5px solid #eceef3;
+  transition: box-shadow 0.18s, border-color 0.14s, transform 0.15s;
+  position: relative;
+  min-width: 0;
+}
+.member-badge-card:hover {
+  box-shadow: 0 8px 32px #0e58b41c, 0 3px 13px #12228e11;
+  border-color: #3482ea66;
+  z-index: 3;
+  transform: translateY(-2.5px) scale(1.025);
+  background: #f4f7fb;
+}
+.badge-icon {
+  font-size: 2.45rem;
+  border-radius: 14px;
+  width: 59px;
+  height: 59px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px auto;
+  background: #fff;
+  box-shadow: 0 2px 14px #e7e7e7c9, 0 1.5px 7px #87c9e522;
+  border: 2.5px solid #e5e9f6;
+  position: relative;
+  z-index: 2;
+}
+.badge-kimcuong {
+  background: linear-gradient(
+    135deg,
+    #7de2fc 20%,
+    #b9b6e5 60%,
+    #e6c2f7 100%
+  ) !important;
+  color: #224168;
+  border: none;
+}
+.badge-vang {
+  background: linear-gradient(
+    135deg,
+    #fffbe8 8%,
+    #ffe8a6 43%,
+    #e0bb7c 100%
+  ) !important;
+  color: #856200;
+  border: none;
+}
+.badge-bac {
+  background: linear-gradient(120deg, #f7fafd 10%, #cfd9df 100%) !important;
+  color: #676f7b;
+  border: none;
+}
+.badge-member {
+  background: linear-gradient(120deg, #f7fafd 70%, #f2f3f4 100%) !important;
+  color: #818ba1;
+  border: none;
+}
+.level-badge-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 1.7rem;
+  padding: 7.5px 23px;
+  margin-bottom: 9px;
+  display: inline-block;
+  letter-spacing: 1.2px;
+  margin-top: 3px;
+  box-shadow: 0 1.5px 12px #aaaaaa12;
+  text-transform: uppercase;
+  border: none;
+}
+.level-condition {
+  font-size: 1.01rem;
+  color: #2c2f41;
+  font-weight: 600;
+  margin-bottom: 11px;
+  margin-top: 2.5px;
+}
+.level-ul {
+  padding-left: 15px;
+  text-align: left;
+  color: #374569;
+  font-size: 0.98rem;
+  margin-bottom: 0;
+  font-weight: 500;
+}
+.level-ul li {
+  margin-bottom: 8px;
+}
+.alert-info-glass {
+  border-radius: 1.4rem;
+  background: rgba(40, 50, 60, 0.81);
+  color: #fff;
+  border: none;
+  font-size: 1.08rem;
+  margin: 0 auto 0 auto;
+  display: inline-block;
+  box-shadow: 0 1.5px 12px #37383826;
+  padding: 15px 28px;
+  margin-bottom: 0;
+  letter-spacing: 0.4px;
+  backdrop-filter: blur(3px);
+}
+.go-back-btn {
+  margin: 37px auto 0 auto;
+  display: block;
+  font-size: 1.13rem;
+  font-weight: 600;
+  border-radius: 3rem;
+  background: transparent;
+  border: 2.2px solid;
+  border-image: linear-gradient(90deg, #5a7efc 20%, #eec77c 90%) 1;
+  color: #232323;
+  padding: 13px 45px;
+  letter-spacing: 1.1px;
+  box-shadow: 0 4px 16px #5a7efc22, 0 1.5px 7px #eec77c25;
+  transition: background 0.14s, transform 0.13s, color 0.13s, border 0.15s;
+  text-align: center;
+  text-decoration: none;
+  font-family: "Segoe UI", "Roboto", Arial, Helvetica, sans-serif;
+}
+.go-back-btn:hover {
+  background: linear-gradient(90deg, #ecf2fc 10%, #fcf5e9 100%);
+  color: #4262aa;
+  border: 2.2px solid #eec77cbb;
+  transform: translateY(-2.5px) scale(1.038);
+  text-decoration: none;
+  box-shadow: 0 9px 22px #eec77c18, 0 1px 14px #6078ea18;
+}
+@media (max-width: 1200px) {
+  .badge-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .badge-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+}
+@media (max-width: 650px) {
+  .badge-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .title-main {
+    font-size: 1.08rem;
+  }
+}
+@media (max-width: 490px) {
+  .member-main-form {
+    padding: 12px 2vw 14px 2vw;
+  }
+}

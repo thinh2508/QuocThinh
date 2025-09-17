@@ -1,0 +1,112 @@
+.banner-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 20px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b0b0b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.banner-carousel .carousel-track {
+  height: clamp(220px, 36vw, 500px);
+  transition: transform 0.5s ease-in-out;
+  will-change: transform;
+  display: flex;
+}
+
+.banner-carousel .carousel-img,
+.banner-carousel .full-width-img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.banner-carousel.-fade .carousel-track {
+  position: relative;
+  display: block;
+}
+.banner-carousel.-fade .carousel-img,
+.banner-carousel.-fade .full-width-img {
+  position: absolute;
+  inset: 0;
+  flex: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+.banner-carousel.-fade .carousel-img.active,
+.banner-carousel.-fade .full-width-img.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.banner-carousel .carousel-btn {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: #111;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: background 0.2s ease, filter 0.2s ease;
+}
+.banner-carousel .carousel-btn:hover {
+  background: #fff;
+  filter: brightness(0.98);
+}
+.banner-carousel .carousel-btn.prev {
+  left: 12px;
+}
+.banner-carousel .carousel-btn.next {
+  right: 12px;
+}
+.banner-carousel .carousel-btn i {
+  font-size: 14px;
+}
+
+.banner-carousel .carousel-dots {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+.banner-carousel .carousel-dots .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.banner-carousel .carousel-dots .dot:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+.banner-carousel .carousel-dots .dot.active {
+  background: #fff;
+}
+
+@media (max-width: 768px) {
+  .banner-carousel {
+    border-radius: 10px;
+    margin: 12px auto;
+  }
+  .banner-carousel .carousel-btn {
+    width: 36px;
+    height: 36px;
+  }
+}

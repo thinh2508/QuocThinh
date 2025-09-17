@@ -1,0 +1,323 @@
+/* =========================
+   HOME / LISTING – Shared CSS
+   ========================= */
+:root {
+  --container: 1280px;
+  --grid-max: 1120px;
+  --gap: 24px;
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.1);
+
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --price: #e11d48;
+
+  --panel: #ffffff;
+  --soft: #f7f8fa;
+}
+
+/* Base / fix “lỗi chữ” (font smoothing) */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.text-muted {
+  color: var(--muted);
+}
+
+/* ===== TIÊU ĐỀ TRANG LISTING: canh giữa theo lưới ===== */
+.products-page #pageTitle,
+.page .page-title {
+  max-width: var(--grid-max);
+  margin: 8px auto 16px;
+  padding-left: 4px;
+}
+
+/* ===== Wrapper & section title (trang chủ) ===== */
+.home-products {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+.home-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.home-section + .home-section {
+  margin-top: 32px;
+}
+.home-section > h2 {
+  margin: 0 auto 20px;
+  text-align: center;
+  color: var(--text);
+  font-weight: 800;
+  font-size: clamp(24px, 2.2vw + 12px, 32px);
+  letter-spacing: 0.2px;
+  position: relative;
+}
+.home-section > h2::after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 80px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #111827, #5f6368);
+}
+
+/* ===== Grids (home & listing) ===== */
+.home-grid,
+.product-grid {
+  width: 100%;
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+@media (max-width: 1024px) {
+  .home-grid,
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .home-grid,
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .home-grid,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* States */
+.home-grid .loading,
+.home-grid .empty,
+.home-grid .error,
+.product-grid .loading,
+.product-grid .empty,
+.product-grid .error {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 20px 8px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* =========================
+   PRODUCT CARD (listing)
+   ========================= */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  text-decoration: none;
+  color: #111;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  min-height: 360px;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: #d1d5db;
+}
+
+.product-card__img {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.product-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-card__name {
+  margin: 12px 6px 4px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: none !important;
+  letter-spacing: 0;
+}
+.product-card__price {
+  margin: 0 6px 6px;
+  color: var(--price);
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ===== BADGES (HOT/NEW) – giống index ===== */
+/* node badge */
+.product-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px; /* góc trái */
+  z-index: 3;
+  background: #ff4d4f; /* ĐỎ cho cả HOT & NEW */
+  color: #fff;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+/* NEW cũng đỏ giống index (không phải xanh) */
+.product-card__badge.badge-new {
+  background: #ff4d4f;
+  left: 10px;
+  right: auto;
+}
+/* Nếu có cả 2 badge node -> đẩy cái thứ 2 sang phải */
+.product-card__img .product-card__badge + .product-card__badge {
+  left: 62px;
+}
+
+/* Fallback khi không render node badge – dùng data-attr */
+.product-card[data-hot="1"] .product-card__img::before,
+.product-card[data-new="1"] .product-card__img::after {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  content: "";
+  background: #ff4d4f;
+  color: #fff;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.product-card[data-hot="1"] .product-card__img::before {
+  content: "HOT";
+}
+.product-card[data-new="1"] .product-card__img::after {
+  content: "NEW";
+}
+/* Cả HOT & NEW cùng lúc -> NEW lệch qua phải */
+.product-card[data-hot="1"][data-new="1"] .product-card__img::after {
+  left: 62px;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .product-card {
+    transition: none;
+  }
+}
+
+/* =========================
+   HP CARD (trang index cũ)
+   ========================= */
+.hp-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  text-decoration: none;
+  color: #111;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  min-height: 360px;
+}
+.hp-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: #d1d5db;
+}
+.hp-thumb {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f8fa;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.hp-thumb img {
+  max-height: 210px;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (max-width: 992px) {
+  .hp-thumb {
+    height: 220px;
+  }
+}
+@media (max-width: 560px) {
+  .hp-thumb {
+    height: 200px;
+  }
+}
+
+/* badge của index */
+.card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff4d4f;
+  color: #fff;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hp-name {
+  margin: 12px 6px 4px;
+  font-weight: 700;
+  text-align: center;
+}
+.hp-price {
+  margin: 0 6px 6px;
+  color: var(--price);
+  font-weight: 800;
+  text-align: center;
+}
+
+.hp-swatches {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+.hp-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}

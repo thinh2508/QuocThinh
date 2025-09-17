@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giới thiệu | MENSTA</title>
+
+    <!-- Giữ nguyên các import như index -->
+    <link rel="stylesheet" href="/assets/css/layout/header.css" />
+    <link rel="stylesheet" href="/assets/css/layout/footer.css" />
+    <link rel="stylesheet" href="/assets/css/layout/carousel.css" />
+    <link rel="stylesheet" href="/assets/css/home-products.css" />
+
+    <!-- Nếu bạn có file riêng cho trang giới thiệu, giữ dòng sau; không có cũng không sao -->
+    <link rel="stylesheet" href="/assets/css/pages/about.css" />
+
+    <!-- Font Awesome đã có trong index -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      /* Fallback nhẹ nếu chưa có /assets/css/pages/about.css */
+      .about-main-form {
+        max-width: 980px;
+        margin: 24px auto 48px;
+        padding: 16px;
+      }
+      .about-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .about-logo-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #f3f4f6;
+        color: #111827;
+        font-size: 18px;
+      }
+      .about-title {
+        font-weight: 800;
+        font-size: 1.6rem;
+        letter-spacing: 0.3px;
+        margin: 6px 0 8px;
+      }
+      .about-slogan {
+        color: #374151;
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+      .about-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .about-block {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .about-block-title {
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .about-block-title .fa-solid {
+        margin-right: 6px;
+      }
+      .about-block-content {
+        color: #4b5563;
+        line-height: 1.7;
+      }
+      .about-divider {
+        height: 1px;
+        background: #e5e7eb;
+        margin: 18px 0 12px;
+      }
+      .go-back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        background: #111827;
+        color: #fff !important;
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+      .go-back-btn:hover {
+        opacity: 0.92;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header"></div>
+    <div id="banner"></div>
+
+    <div class="about-main-form">
+      <div>
+        <div class="about-logo">
+          <div class="about-logo-icon">
+            <i class="fa-solid fa-person"></i>
+          </div>
+          <span
+            style="
+              font-weight: 900;
+              font-size: 1.32rem;
+              letter-spacing: 1.3px;
+              color: #222;
+              text-shadow: 0 1.5px 7px #2222;
+            "
+            >MENSTA</span
+          >
+        </div>
+
+        <div class="about-title">Thời trang nam MENSTA</div>
+
+        <div class="about-slogan">
+          MENSTA – “Chất riêng phái mạnh”<br />
+          Không chỉ là shop, MENSTA là phong cách sống cho đàn ông hiện đại: Đơn
+          giản – Lịch lãm – Cá tính.
+        </div>
+
+        <div class="about-row" style="margin-bottom: 9px">
+          <div class="about-block">
+            <div class="about-block-title">
+              <i class="fa-solid fa-gem"></i> Sứ mệnh
+            </div>
+            <div class="about-block-content">
+              Mang đến cho phái mạnh Việt Nam những sản phẩm thời trang chất
+              lượng, kiểu dáng hiện đại, phù hợp mọi hoàn cảnh – từ công sở đến
+              dạo phố.
+            </div>
+          </div>
+
+          <div class="about-block">
+            <div class="about-block-title">
+              <i class="fa-solid fa-user-check"></i> Giá trị cốt lõi
+            </div>
+            <div class="about-block-content">
+              <b>Chất lượng thật</b> – Cam kết từng đường may, chất liệu;
+              <b>Đổi trả dễ dàng</b>, dịch vụ tận tâm.<br />
+              <b>Khách hàng là trung tâm</b> – MENSTA luôn lắng nghe và thấu
+              hiểu.
+            </div>
+          </div>
+        </div>
+
+        <div class="about-row">
+          <div class="about-block">
+            <div class="about-block-title">
+              <i class="fa-solid fa-shirt"></i> Sản phẩm chủ lực
+            </div>
+            <div class="about-block-content">
+              <b>Áo nam</b> (thun, polo, khoác, sơ mi), <b>Quần nam</b> (short,
+              kaki, tây, jean), <b>Phụ kiện</b> (nơ, cà vạt, ví, thắt
+              lưng)...<br />
+              <span style="color: #565"
+                >Tất cả đều mang phong cách tối giản, trẻ trung, dễ mix & match
+                nhưng vẫn giữ chất MENSTA riêng biệt.</span
+              >
+            </div>
+          </div>
+
+          <div class="about-block">
+            <div class="about-block-title">
+              <i class="fa-solid fa-truck"></i> Lý do chọn MENSTA?
+            </div>
+            <div class="about-block-content">
+              <b>Thiết kế độc quyền</b>, số lượng giới hạn.<br />
+              Giao hàng nhanh toàn quốc, ưu đãi thành viên hấp dẫn.<br />
+              MENSTA – Khi thời trang không chỉ để mặc, mà là khẳng định bản
+              lĩnh nam giới hiện đại.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="about-divider"></div>
+        <a class="go-back-btn" href="./index.html">
+          <i class="fa-solid fa-arrow-left"></i> Về trang chủ
+        </a>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <!-- Giữ đúng cách set APP_BASE & import JS giống index -->
+    <script>
+      window.APP_BASE = "http://localhost:8080/WebMensta";
+    </script>
+    <script type="module" src="/assets/js/main.js"></script>
+  </body>
+</html>

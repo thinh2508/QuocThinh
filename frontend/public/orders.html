@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đơn hàng của tôi – MENSTA</title>
+
+    <link rel="stylesheet" href="/assets/css/layout/header.css" />
+    <link rel="stylesheet" href="/assets/css/layout/footer.css" />
+    <link rel="stylesheet" href="/assets/css/pages/orders.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <div id="header"></div>
+
+    <main class="page">
+      <div
+        class="container"
+        style="max-width: 1200px; margin: 0 auto; padding: 16px"
+      >
+        <h1>📦 Đơn hàng của tôi</h1>
+
+        <div class="order-actions">
+          <button id="btnAll">Xem tất cả</button>
+          <select id="statusFilter">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="Chờ xử lý">Chờ xử lý</option>
+            <option value="Đã xác nhận">Đã xác nhận</option>
+            <option value="Đang giao hàng">Đang giao hàng</option>
+            <option value="Đã giao hàng">Đã giao hàng</option>
+            <option value="Đã nhận hàng">Đã nhận hàng</option>
+          </select>
+          <button id="btnHome">Trang chủ</button>
+        </div>
+
+        <div id="ordersContainer"></div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script>
+      window.APP_BASE = "http://localhost:8080/WebMensta";
+    </script>
+
+    <script type="module" src="/assets/js/main.js"></script>
+    <script type="module" src="/assets/js/site/orders.js?v=7"></script>
+  </body>
+</html>

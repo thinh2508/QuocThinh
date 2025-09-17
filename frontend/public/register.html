@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đăng ký tài khoản</title>
+    <link rel="stylesheet" href="./assets/css/pages/register.css" />
+    <style>
+      .field-error {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 6px;
+        display: none;
+      }
+      .field-error.show {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Đăng ký tài khoản</h2>
+
+      <!-- Lưu ý: action trỏ sang backend -->
+      <form
+        method="POST"
+        class="form-grid"
+        action="http://localhost:8080/WebMensta/register"
+      >
+        <input
+          type="hidden"
+          name="redirect"
+          value="http://localhost:5500/login.html"
+        />
+
+        <!-- Cột trái -->
+        <div class="form-column">
+          <h3>Thông tin tài khoản</h3>
+
+          <label>Tên đăng nhập <span class="required">*</span></label>
+          <input name="username" placeholder="Tên đăng nhập" required />
+          <small id="err-username" class="field-error"></small>
+
+          <label>Mật khẩu <span class="required">*</span></label>
+          <input
+            name="password"
+            type="password"
+            placeholder="Mật khẩu"
+            required
+          />
+          <small id="err-password" class="field-error"></small>
+
+          <label>Xác nhận mật khẩu <span class="required">*</span></label>
+          <input
+            name="confirmPassword"
+            type="password"
+            placeholder="Xác nhận mật khẩu"
+            required
+          />
+          <small id="err-confirmPassword" class="field-error"></small>
+        </div>
+
+        <!-- Cột phải -->
+        <div class="form-column">
+          <h3>Thông tin khách hàng</h3>
+
+          <label>Email <span class="required">*</span></label>
+          <input name="email" type="email" placeholder="Email" required />
+          <small id="err-email" class="field-error"></small>
+
+          <label>Họ tên <span class="required">*</span></label>
+          <input name="tenkh" placeholder="Họ tên" required />
+          <small id="err-tenkh" class="field-error"></small>
+
+          <label>Ngày sinh <span class="required">*</span></label>
+          <input name="namsinh" type="date" required />
+          <small id="err-namsinh" class="field-error"></small>
+
+          <label>Địa chỉ <span class="required">*</span></label>
+          <textarea
+            name="diachi"
+            placeholder="Địa chỉ"
+            rows="3"
+            required
+          ></textarea>
+          <small id="err-diachi" class="field-error"></small>
+
+          <label>Giới tính <span class="required">*</span></label>
+          <select name="gioitinh" required>
+            <option value="">-- Giới tính --</option>
+            <option value="Nam">Nam</option>
+            <option value="Nữ">Nữ</option>
+            <option value="Khác">Khác</option>
+          </select>
+          <small id="err-gioitinh" class="field-error"></small>
+
+          <label>Số điện thoại <span class="required">*</span></label>
+          <input name="sdt" placeholder="Số điện thoại" required />
+          <small id="err-sdt" class="field-error"></small>
+        </div>
+
+        <div class="form-full">
+          <label class="terms">
+            <input type="checkbox" name="terms" id="agree" />
+            Tôi đồng ý với điều khoản đăng ký
+          </label>
+          <small id="err-terms" class="field-error"></small>
+
+          <button type="submit" id="submitBtn" disabled>Đăng ký</button>
+          <small
+            id="err-global"
+            class="field-error"
+            style="margin-left: 12px"
+          ></small>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      // bật/tắt nút theo agree
+      document.addEventListener("DOMContentLoaded", () => {
+        const agree = document.getElementById("agree");
+        const btn = document.getElementById("submitBtn");
+        const sync = () => (btn.disabled = !agree.checked);
+        agree.addEventListener("change", sync);
+        sync();
+
+        // Khôi phục giá trị & hiển thị lỗi từ query
+        const params = new URLSearchParams(location.search);
+
+        // các trường cần khôi phục (không khôi phục password)
+        const fields = [
+          "username",
+          "email",
+          "tenkh",
+          "namsinh",
+          "diachi",
+          "gioitinh",
+          "sdt",
+        ];
+        fields.forEach((name) => {
+          const v = params.get("v_" + name);
+          if (v !== null) {
+            const el = document.querySelector(`[name="${name}"]`);
+            if (el) el.value = v;
+          }
+        });
+        // checkbox terms
+        if (params.get("v_terms") === "on") {
+          agree.checked = true;
+          sync();
+        }
+
+        // hiển thị lỗi theo từng trường
+        const errNames = [
+          "username",
+          "password",
+          "confirmPassword",
+          "email",
+          "tenkh",
+          "namsinh",
+          "diachi",
+          "gioitinh",
+          "sdt",
+          "terms",
+          "global",
+        ];
+        errNames.forEach((name) => {
+          const m = params.get("e_" + name);
+          if (m) {
+            const el = document.getElementById("err-" + name);
+            if (el) {
+              el.textContent = m;
+              el.classList.add("show");
+            }
+          }
+        });
+
+        // Validate nhanh phía client trước khi submit (tránh round-trip không cần)
+        const form = document.querySelector("form");
+        form.addEventListener("submit", (e) => {
+          // reset hiển thị lỗi client
+          ["confirmPassword", "terms", "global"].forEach((id) => {
+            const el = document.getElementById("err-" + id);
+            if (el) {
+              el.textContent = "";
+              el.classList.remove("show");
+            }
+          });
+
+          const pwd = document.querySelector('[name="password"]').value;
+          const pwd2 = document.querySelector('[name="confirmPassword"]').value;
+          if (pwd !== pwd2) {
+            const el = document.getElementById("err-confirmPassword");
+            el.textContent = "Mật khẩu xác nhận không khớp.";
+            el.classList.add("show");
+            e.preventDefault();
+          }
+          if (!agree.checked) {
+            const el = document.getElementById("err-terms");
+            el.textContent = "Bạn cần đồng ý điều khoản để tiếp tục.";
+            el.classList.add("show");
+            e.preventDefault();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

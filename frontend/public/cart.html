@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giỏ hàng | MENSTA</title>
+
+    <!-- Layout chung (nếu bạn có) -->
+    <link rel="stylesheet" href="/assets/css/layout/header.css" />
+    <link rel="stylesheet" href="/assets/css/layout/footer.css" />
+
+    <!-- CSS của trang giỏ hàng -->
+    <link rel="stylesheet" href="/assets/css/pages/cart.css" />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <main class="cart-container">
+      <h1 class="cart-title">Giỏ hàng của bạn</h1>
+
+      <!-- Thanh chọn tất cả -->
+      <section class="cart-selectall card">
+        <label class="checkbox">
+          <input type="checkbox" id="checkAll" />
+          <span>Chọn tất cả sản phẩm</span>
+        </label>
+        <span class="badge" id="selCount">0 đã chọn</span>
+      </section>
+
+      <!-- Danh sách sản phẩm -->
+      <section id="cartList"></section>
+
+      <!-- Tổng tiền + nút -->
+      <section class="cart-summary card">
+        <div class="sum-left">
+          <span class="muted">Tổng tiền:</span>
+          <strong class="sum-money" id="grandTotal">0đ</strong>
+        </div>
+        <div class="sum-actions">
+          <button class="btn btn-light" id="btnBack">
+            <i class="fa-solid fa-arrow-left-long"></i> Quay lại
+          </button>
+          <button class="btn btn-primary" id="btnCheckout">
+            <i class="fa-solid fa-credit-card"></i> Thanh toán
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <!-- Khai báo APP_BASE nếu chưa có -->
+    <!-- <script>window.APP_BASE = "http://localhost:8080/WebMensta";</script> -->
+    <script type="module" src="/assets/js/main.js"></script>
+
+    <!-- JS của trang giỏ hàng -->
+    <script type="module" src="/assets/js/site/cart.js"></script>
+  </body>
+</html>
